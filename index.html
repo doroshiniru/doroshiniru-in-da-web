@@ -31,6 +31,7 @@
         <a href="#gallery">Projects</a>
         <a href="#contact">Contact Me</a>
       </nav>
+      <div class="navigation-overlay"></div>
     </header>
 
     <!-- MAIN CONTENT -->
@@ -228,7 +229,13 @@
           <h2>Projects <em>close</em> to me</h2>
         </div>
         <div class="gallery-carousel" aria-label="Gallery carousel">
-          <button class="carousel-button carousel-button-prev" type="button" aria-label="Previous gallery image">‹</button>
+          <button
+            class="carousel-button carousel-button-prev"
+            type="button"
+            aria-label="Previous gallery image"
+          >
+            ‹
+          </button>
           <div class="gallery-grid">
             <button
               class="gallery-item"
@@ -399,7 +406,7 @@
     <!-- FOOTER -->
     <footer class="site-footer">
       <p>© doroshiniru.</p>
-      <a class="site-nav" href="#home">Back to top ↑</a>
+      <a href="#home">Back to top ↑</a>
     </footer>
     <!-- LIGHTBOX -->
     <dialog class="lightbox">
@@ -408,44 +415,73 @@
       <p></p>
     </dialog>
     <script>
-      const toggle = document.querySelector(".menu-toggle"),
-        nav = document.querySelector(".site-nav");
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".site-nav");
+      const navigationOverlay = document.querySelector(".navigation-overlay");
+
       toggle.addEventListener("click", () => {
         const open = nav.classList.toggle("is-open");
+
         toggle.setAttribute("aria-expanded", open);
       });
-      document
-        .querySelectorAll(".site-nav a")
-        .forEach((a) =>
-          a.addEventListener("click", () => nav.classList.remove("is-open")),
-        );
-      const box = document.querySelector(".lightbox"),
-        boxImg = box.querySelector("img"),
-        boxText = box.querySelector("p");
-      document.querySelectorAll(".gallery-item").forEach((item) =>
+
+      navigationOverlay.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+
+      document.querySelectorAll(".site-nav a").forEach((link) => {
+        link.addEventListener("click", () => {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const box = document.querySelector(".lightbox");
+      const boxImg = box.querySelector("img");
+      const boxText = box.querySelector("p");
+
+      document.querySelectorAll(".gallery-item").forEach((item) => {
         item.addEventListener("click", () => {
-          const img = item.querySelector("img");
-          boxImg.src = img.src;
-          boxImg.alt = img.alt;
+          const image = item.querySelector("img");
+
+          boxImg.src = image.src;
+          boxImg.alt = image.alt;
           boxText.textContent = item.dataset.title;
+
           box.showModal();
-        }),
-      );
+        });
+      });
+
       document
         .querySelector(".lightbox-close")
-        .addEventListener("click", () => box.close());
+        .addEventListener("click", () => {
+          box.close();
+        });
+
       const gallery = document.querySelector(".gallery-grid");
       const galleryItems = document.querySelectorAll(".gallery-item");
+
       const scrollGallery = (direction) => {
         const distance = galleryItems[0].offsetWidth + 16;
-        gallery.scrollBy({ left: direction * distance, behavior: "smooth" });
+
+        gallery.scrollBy({
+          left: direction * distance,
+          behavior: "smooth",
+        });
       };
+
       document
         .querySelector(".carousel-button-prev")
-        .addEventListener("click", () => scrollGallery(-1));
+        .addEventListener("click", () => {
+          scrollGallery(-1);
+        });
+
       document
         .querySelector(".carousel-button-next")
-        .addEventListener("click", () => scrollGallery(1));
+        .addEventListener("click", () => {
+          scrollGallery(1);
+        });
     </script>
   </body>
 </html>
