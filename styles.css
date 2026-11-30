@@ -472,6 +472,9 @@ em {
   color:var(--red);
   font:1.2rem var(--serif);
 }
+.social-media {
+  color: var(--red);
+}
 .contact-form {
   display:grid;
   gap:.55rem;
