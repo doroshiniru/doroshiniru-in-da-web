@@ -361,13 +361,44 @@
             </p>
           </div>
         </div>
+      </section>
 
+      <!-- SELF DEVELOPMENT PLANS -->
+      <section id ="self-development" class="content-section section-shell tinted-section">
+        <div class="section-heading">
+          <p class="eyebrow">05 / Plans</p>
+          <h2>Self <em>development</em> plans</h2>
+        </div>
+        <div class="self-development-grid">
+          <div>
+            <h3>In 5 years...</h3>
+            <p>txt about selfdev...</p>
+          </div>
+          <div>
+            <h3>In 10 years...</h3>
+            <p>txt about selfdev...</p>
+          </div>
+          <div>
+            <h3>In 15 years...</h3>
+            <p>txt about selfdev...</p>
+          </div>
+        </div>
+        <div class="polaroid">
+          <img src = "Vision-board.png" alt = "Dorothy's vision board detailing her hopes and dreams for the future.">
+          <h3>My vison board</h3>
+        </div>
+        <br>
+        <br>
+        <div class="section-inner">
+          <h3 class="statement">Overcoming Challenges</h3>
+          <p class="statement">tex tex</p>
+        </div>
       </section>
 
       <!-- ACHIEVEMENTS -->
       <section id="achievements" class="content-section section-shell">
         <div class="section-heading">
-          <p class="eyebrow">04 / Achievements</p>
+          <p class="eyebrow">06 / Achievements</p>
           <h2><em>Achievements</em> and <em>Personal Milestones</em></h2>
         </div>
 
@@ -456,7 +487,7 @@
         class="content-section section-shell tinted-section"
       >
         <div class="section-heading">
-          <p class="eyebrow">05 / Projects</p>
+          <p class="eyebrow">07 / Projects</p>
           <h2>Projects <em>close</em> to me</h2>
         </div>
         <div class="gallery-carousel" aria-label="Gallery carousel">
@@ -547,7 +578,7 @@
         class="content-section section-shell contact-section"
       >
         <div>
-          <p class="eyebrow">06 / Contact me</p>
+          <p class="eyebrow">08 / Contact me</p>
           <h2>Collaborate with <em>me</em>?</h2>
           <p>Need to reach out? Write a message.</p>
           <a class="email-link" href="mailto:dorothyneilzerna@gmail.com"
@@ -624,12 +655,32 @@
       <p>© doroshiniru. All rights reserved.</p>
       <a href="#home">Back to top ↑</a>
     </footer>
+    <a class="floating-icon-link" href="index.html#home" rel="noopener noreferrer" aria-label="Go back home" title="Go Home">
+        <img src="favicon.png" alt="">
+    </a>
     <!-- LIGHTBOX -->
     <dialog class="lightbox">
       <button class="lightbox-close" type="button">×</button
       ><img src="" alt="" />
       <p></p>
     </dialog>
+    <div class="page-loader" aria-hidden="true">
+  <div class="loader-content">
+    <p class="loader-label">LOADING GALLERY...</p>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader-game">
+      <span class="loader-player">★</span>
+      <span class="loader-obstacle">◆</span>
+    </div>
+
+    <div class="loader-bar">
+      <span></span>
+    </div>
+
+    <p class="loader-status">Preparing your creative archive...</p>
+  </div>
+</div>
     <script>
       const toggle = document.querySelector(".menu-toggle");
       const nav = document.querySelector(".site-nav");
@@ -739,6 +790,71 @@
 
           scrollGallery(1);
         });
+  const pageLoader = document.querySelector(".page-loader");
+
+  function showLoader() {
+  pageLoader.classList.remove("is-fading");
+  pageLoader.classList.add("is-active");
+  pageLoader.setAttribute("aria-hidden", "false");
+}
+
+function hideLoader() {
+  pageLoader.classList.remove("is-active");
+  pageLoader.classList.add("is-fading");
+  pageLoader.setAttribute("aria-hidden", "true");
+}
+
+  function restartLoaderAnimation() {
+    const progressBar = pageLoader.querySelector(".loader-bar span");
+    const obstacle = pageLoader.querySelector(".loader-obstacle");
+
+    progressBar.style.animation = "none";
+    obstacle.style.animation = "none";
+
+    void progressBar.offsetWidth;
+    void obstacle.offsetWidth;
+
+    progressBar.style.animation = "";
+    obstacle.style.animation = "";
+  }
+
+  window.addEventListener("pageshow", () => {
+    showLoader();
+    restartLoaderAnimation();
+
+    setTimeout(hideLoader, 2400);
+  });
+  document.querySelectorAll('a[href="gallery.html"], a[href="index.html"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const destination = link.href;
+
+      showLoader();
+      restartLoaderAnimation();
+
+      setTimeout(() => {
+        window.location.href = destination;
+      }, 2400);
+    });
+  });
     </script>
+    
+    <div class="page-loader" aria-hidden="true">
+    <div class="loader-content">
+      <p class="loader-label">LOADING...</p>
+
+      <div class="loader-game">
+        <span class="loader-player">★</span>
+        <span class="loader-obstacle">◆</span>
+      </div>
+
+      <div class="loader-bar">
+        <span></span>
+      </div>
+
+      <p class="loader-status">Preparing your creative archive...</p>
+    </div>
+    </div>
   </body>
 </html>
