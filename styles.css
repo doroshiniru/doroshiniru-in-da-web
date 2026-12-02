@@ -404,6 +404,17 @@ em {
 .media-icon:hover img {
   filter: saturate(1.2) contrast(1.08);
 }
+.mvv-heading{
+  color: var(--pink);
+  text-align: center;
+}
+.values-principle-grid, .mission-vision-grid{
+display: grid;
+grid-template-columns: 1fr 1fr;
+}
+.statement{
+  text-align: center;
+}
 .achievement-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -761,11 +772,11 @@ em {
 .title-block {
   text-align: center;
 }
-.title-block h1 {
+/*.title-block h1 {
   margin: 0.15rem 0;
   font: 700 clamp(2.5rem, 6vw, 5.5rem)/1 var(--serif);
   letter-spacing: 0.03em;
-}
+}*/
 .subtitle {
   margin: 0;
   color: var(--lilac);
