@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Doroshiniru — Official Gallery</title>
-  <link rel="stylesheet" href="styles-y2k.css" />
+  <link rel ="icon" type = "image" href = "favicon.png">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="gallery-page">
   <header class="gallery-header">
@@ -14,28 +15,28 @@
       <h1>GALLERY</h1>
       <p class="subtitle">ARTWORKS · DESIGNS · VISUAL EXPERIMENTS</p>
     </div>
-    <p class="page-number">PAGE <strong>01</strong> / 01</p>
+    <p class="page-number">PAGE <strong>01</strong> / 02</p>
   </header>
 
-  <main class="gallery-layout">
-    <p class="gallery-intro">A curated collection of my favorite creative work.</p>
-    <section class="gallery-grid" aria-label="Official portfolio gallery">
-      <!-- Replace the image filenames with your own artwork files. -->
-      <button class="gallery-card tall" data-title="Artevox — Website Magazine">
-        <img src="Artevox.png" alt="Artevox website magazine" />
+  <main>
+    <section id = "personal-id" class="gallery-layout">
+    <p class="gallery-intro">A curated collection of my past academic and personal creative works.</p>
+    <section class="gallery-grid" aria-label="Official portfolio gallery personal">
+      <button class="gallery-card tall" data-title="Artevox — Website Magazine" data-pages="Artevox/Cover_Artevox-Front-OUT.png|Artevox/Cover_Artevox-Front-IN.png|Artevox/Artevox1.png|Artevox/Artevox2.png|Artevox/Artevox3.png|Artevox/Artevox4.png|Artevox/Artevox5.png|Artevox/Artevox6.png|Artevox/Artevox7.png|Artevox/Artevox8.png|Artevox/Artevox9.png|Artevox/Artevox10.png|Artevox/Artevox11.png|Artevox/Artevox12.png|Artevox/Artevox13.png|Artevox/Artevox14.png|Artevox/Artevox15.png|Artevox/Artevox16.png|Artevox/Cover_Artevox-Back-IN.png|Artevox/Cover_Artevox-Back-OUT.png">
+        <img src="Artevox/Cover_Artevox-Front-OUT.png" alt="Artevox website magazine"/>
         <span>01 / EDITORIAL DESIGN</span>
       </button>
       <button class="gallery-card feature" data-title="GenChem Wrapped — Chemistry Magazine">
         <img src="Cover FRONT.png" alt="GenChem Wrapped magazine cover" />
         <span>02 / MAGAZINE DESIGN</span>
       </button>
-      <button class="gallery-card tall" data-title="Ignis Pennum — Newspaper Layout">
-        <img src="PAGE 1 _ Front, News.png" alt="Ignis Pennum newspaper layout" />
+      <button class="gallery-card tall" data-title="Ignis Pennum — Newspaper Layout" data-pages="ignis-pennum/PAGE1_Front-News.png|ignis-pennum/PAGE2_News.png|ignis-pennum/PAGE3_EDITORIAL.png|ignis-pennum/PAGE4_FEATURE1.png|ignis-pennum/PAGE5_FEATURE2.png|ignis-pennum/PAGE6_FEATURE3.png|ignis-pennum/PAGE7_FEATURE4.png|ignis-pennum/PAGE8_SCIENCE.png|ignis-pennum/PAGE9_SPORTS.png|ignis-pennum/PAGE10_LITERARY.png">
+        <img src="ignis-pennum/PAGE1_Front-News.png" alt="Ignis Pennum newspaper layout" />
         <span>03 / PUBLICATION</span>
       </button>
       <button class="gallery-card" data-title="Vodcast Graphics">
         <img src="Vodcast Editor and Graphics maker.png" alt="Vodcast graphics preview" />
-        <span>04 / MOTION GRAPHICS</span>
+        <span>04 / MOTION GRAPHICS & VIDEO EDITING</span>
       </button>
       <button class="gallery-card" data-title="Digital Illustration">
         <img src="scimonth.png" alt="Digital portrait illustration" />
@@ -49,36 +50,128 @@
         <img src="Tote.png" alt="Teacher's Day tote bag design" />
         <span>07 / MERCH DESIGN</span>
       </button>
-      <button class="gallery-card" data-title="Personal Artwork">
-        <img src="gore 2.png" alt="Personal digital artwork" />
+      <button class="gallery-card" data-title="Personal Artwork" data-pages="gore/gore-2.png|gore/gore.mp4">
+        <img src="gore/gore-2.png" alt="Personal digital artwork" />
         <span>08 / PERSONAL WORK</span>
       </button>
     </section>
+  </section>
+  <section id = "ir-works" class = "gallery-layout">
+    <p class="gallery-intro">Collection of my IR001 works</p>
+    <section class="gallery-grid" aria-label="Official portfolio gallery IR">
+      <button class="gallery-card tall" data-title="Artevox — Website Magazine">
+        <img src="Artevox.png" alt="Artevox website magazine" />
+        <span>01 / EDITORIAL DESIGN</span>
+      </button>
+    </section>
+  </section>
+
   </main>
 
   <dialog class="lightbox">
     <button class="lightbox-close" aria-label="Close image">×</button>
-    <img src="" alt="" />
-    <p></p>
+    <div class="lightbox-viewer" aria-live="polite">
+      <button class="lightbox-arrow lightbox-previous" aria-label="Previous page">‹</button>
+      <img class="lightbox-image" src="" alt="" draggable="false" />
+      <video class="lightbox-video" controls playsinline preload="metadata" hidden>
+        <source src="" type="video/mp4" />
+        Your browser does not support video playback.
+      </video>
+      <button class="lightbox-arrow lightbox-next" aria-label="Next page">›</button>
+    </div>
+    <div class="lightbox-details">
+      <p></p>
+      <span class="lightbox-counter"></span>
+    </div>
   </dialog>
 
   <script>
     const lightbox = document.querySelector('.lightbox');
-    const lightboxImage = lightbox.querySelector('img');
+    const lightboxImage = lightbox.querySelector('.lightbox-image');
+    const lightboxVideo = lightbox.querySelector('.lightbox-video');
     const lightboxText = lightbox.querySelector('p');
+    const lightboxCounter = lightbox.querySelector('.lightbox-counter');
+    const previousButton = lightbox.querySelector('.lightbox-previous');
+    const nextButton = lightbox.querySelector('.lightbox-next');
+    let lightboxPages = [];
+    let currentPage = 0;
+
+    function isVideo(source) {
+      return /\.(mp4|webm|ogg)(\?.*)?$/i.test(source);
+    }
+
+    function showPage(pageIndex) {
+      currentPage = (pageIndex + lightboxPages.length) % lightboxPages.length;
+      const page = lightboxPages[currentPage];
+
+      lightboxImage.hidden = true;
+      lightboxVideo.hidden = true;
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute("src");
+      lightboxVideo.load();
+
+      if (page.type === 'video' || isVideo(page.src)) {
+        lightboxVideo.src = page.src;
+        lightboxVideo.hidden = false;
+        lightboxVideo.load();
+      } else {
+        lightboxImage.src = page.src;
+        lightboxImage.alt = page.alt;
+        lightboxImage.hidden = false;
+      }
+
+      lightboxCounter.textContent = `${currentPage + 1} / ${lightboxPages.length}`;
+      const hasMultiplePages = lightboxPages.length > 1;
+      previousButton.hidden = !hasMultiplePages;
+      nextButton.hidden = !hasMultiplePages;
+    }
 
     document.querySelectorAll('.gallery-card').forEach((card) => {
       card.addEventListener('click', () => {
-        lightboxImage.src = card.querySelector('img').src;
-        lightboxImage.alt = card.querySelector('img').alt;
+        const thumbnail = card.querySelector('img');
+        const pageNames = (card.dataset.pages || thumbnail.getAttribute('src'))
+          .split('|')
+          .map((src) => src.trim())
+          .filter(Boolean);
+
+        lightboxPages = pageNames.map((src, index) => ({
+          src,
+          type: isVideo(src) ? 'video' : 'image',
+          alt: `${card.dataset.title}, page ${index + 1}`
+        }));
         lightboxText.textContent = card.dataset.title;
+        showPage(0);
         lightbox.showModal();
       });
     });
 
-    document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    previousButton.addEventListener('click', () => showPage(currentPage - 1));
+    nextButton.addEventListener('click', () => showPage(currentPage + 1));
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showPage(currentPage - 1);
+      if (event.key === 'ArrowRight') showPage(currentPage + 1);
+    });
+
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (event) => {
+      touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (event) => {
+      const distance = event.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(distance) < 45 || lightboxPages.length < 2) return;
+      showPage(currentPage + (distance < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.querySelector('.lightbox-close').addEventListener('click', () => {
+      lightboxVideo.pause();
+      lightbox.close();
+    });
     lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) lightbox.close();
+      if (event.target === lightbox) {
+        lightboxVideo.pause();
+        lightbox.close();
+      }
     });
   </script>
 </body>

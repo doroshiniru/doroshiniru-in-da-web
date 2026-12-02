@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dorothy Zerna's Portfolio — Y2K Scrapbook</title>
+    <title>Dorothy Zerna's Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Work+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles-y2k.css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <!-- HEADER -->
@@ -27,7 +27,7 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#education">Education</a>
-        <a href ="#strengths-weakness">Attributes</a>
+        <a href ="#strength-weakness">Attributes</a>
         <a href="#achievements">Achievements</a>
         <a href="#gallery">Projects</a>
         <a href="#contact">Contact Me</a>
@@ -41,7 +41,7 @@
       <section id="home" class="hero section-shell">
         <div>
           <p class="eyebrow">You found my little nook!</p>
-          <h1>Creative <em>hearts</em> and analytic <em>minds</em>.</h1>
+          <h1>Creative <em>hearts</em> and analytic <em>minds</em></h1>
           <p class="hero-description">
             Hello! My name is <em><strong>Dorothy</strong></em
             >, a designer aiming to turn ideas into meaningful experiences.
@@ -62,7 +62,7 @@
       <section id="about" class="content-section section-shell">
         <div class="section-heading">
           <p class="eyebrow">01 / About me</p>
-          <h2>A little <em>something</em> about me.</h2>
+          <h2>A little <em>something</em> about me</h2>
         </div>
         <div class="about-grid">
           <div class="about-copy">
@@ -197,7 +197,7 @@
       <section id="strengths-weakness" class="content-section section-shell">
         <div class="section-heading">
           <p class="eyebrow">03 / Strengths and Weaknesses</p>
-          <h2>Where I <em>excel</em> and what I can <em>improve on</em>.</h2>
+          <h2>Where I <em>excel</em> and what I can <em>improve on</em></h2>
         </div>
         <div class="strengths-weakness-grid">
             <div class="strengths-weakness-copy">
@@ -221,6 +221,12 @@
                 <li><span>Learning Style</span> Kinesthetic & Visual</li>
               </ul>
             </aside>
+        </div>
+      </section>
+
+      <section id = "values-principles" class = "content-section section-shell">
+        <div class = "section-heading">
+          <p class="eyebrow">04 / Personal Values & Guiding Principles</p>
         </div>
       </section>
 
@@ -310,13 +316,20 @@
         </div>
       </section>
 
+      <!-- VISION AND MISSION -->
+      <section id = "vision-mission" class="content-section section-shell">
+        <div class="section-heading">
+          <p class="eyebrow"> 05 / Vision & Mission</p>
+        </div>
+      </section>
+
       <!-- GALLERY -->
       <section
         id="gallery"
         class="content-section section-shell tinted-section"
       >
         <div class="section-heading">
-          <p class="eyebrow">04 / Gallery</p>
+          <p class="eyebrow">06 / Gallery</p>
           <h2>Projects <em>close</em> to me</h2>
         </div>
         <div class="gallery-carousel" aria-label="Gallery carousel">
@@ -448,7 +461,7 @@
         class="content-section section-shell contact-section"
       >
         <div>
-          <p class="eyebrow">05 / Contact me</p>
+          <p class="eyebrow">07 / Contact me</p>
           <h2>Collaborate with <em>me</em>?</h2>
           <p>Need to reach out? Write a message.</p>
           <a class="email-link" href="mailto:dorothyneilzerna@gmail.com"
@@ -634,7 +647,7 @@
           );
 
           if (galleryPosition >= lastPosition) {
-            window.location.href = "gallery.html";
+            window.location.href = "gallerY.html";
             return;
           }
 
