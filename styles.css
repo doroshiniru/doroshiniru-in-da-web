@@ -404,6 +404,10 @@ em {
 .media-icon:hover img {
   filter: saturate(1.2) contrast(1.08);
 }
+.skill-inventory-grid{
+  display: grid;
+  grid-template-columns:repeat(3,0.8fr);
+}
 .mvv-heading{
   color: var(--pink);
   text-align: center;
