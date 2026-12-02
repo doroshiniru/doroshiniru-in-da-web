@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doroshiniru — Official Gallery</title>
+  <link rel="stylesheet" href="styles-y2k.css" />
+</head>
+<body class="gallery-page">
+  <header class="gallery-header">
+    <a class="back-link" href="index-y2k.html">‹ BACK</a>
+    <div class="title-block">
+      <p class="eyebrow">DOROSHINIRU / PORTFOLIO ARCHIVE</p>
+      <h1>GALLERY</h1>
+      <p class="subtitle">ARTWORKS · DESIGNS · VISUAL EXPERIMENTS</p>
+    </div>
+    <p class="page-number">PAGE <strong>01</strong> / 01</p>
+  </header>
+
+  <main class="gallery-layout">
+    <p class="gallery-intro">A curated collection of my favorite creative work.</p>
+    <section class="gallery-grid" aria-label="Official portfolio gallery">
+      <!-- Replace the image filenames with your own artwork files. -->
+      <button class="gallery-card tall" data-title="Artevox — Website Magazine">
+        <img src="Artevox.png" alt="Artevox website magazine" />
+        <span>01 / EDITORIAL DESIGN</span>
+      </button>
+      <button class="gallery-card feature" data-title="GenChem Wrapped — Chemistry Magazine">
+        <img src="Cover FRONT.png" alt="GenChem Wrapped magazine cover" />
+        <span>02 / MAGAZINE DESIGN</span>
+      </button>
+      <button class="gallery-card tall" data-title="Ignis Pennum — Newspaper Layout">
+        <img src="PAGE 1 _ Front, News.png" alt="Ignis Pennum newspaper layout" />
+        <span>03 / PUBLICATION</span>
+      </button>
+      <button class="gallery-card" data-title="Vodcast Graphics">
+        <img src="Vodcast Editor and Graphics maker.png" alt="Vodcast graphics preview" />
+        <span>04 / MOTION GRAPHICS</span>
+      </button>
+      <button class="gallery-card" data-title="Digital Illustration">
+        <img src="scimonth.png" alt="Digital portrait illustration" />
+        <span>05 / DIGITAL ART</span>
+      </button>
+      <button class="gallery-card wide" data-title="RSPC Newspaper Layout">
+        <img src="RSPC_SAMPLE-1.png" alt="RSPC newspaper layout" />
+        <span>06 / LAYOUT DESIGN</span>
+      </button>
+      <button class="gallery-card" data-title="Teacher's Day Tote Design">
+        <img src="Tote.png" alt="Teacher's Day tote bag design" />
+        <span>07 / MERCH DESIGN</span>
+      </button>
+      <button class="gallery-card" data-title="Personal Artwork">
+        <img src="gore 2.png" alt="Personal digital artwork" />
+        <span>08 / PERSONAL WORK</span>
+      </button>
+    </section>
+  </main>
+
+  <dialog class="lightbox">
+    <button class="lightbox-close" aria-label="Close image">×</button>
+    <img src="" alt="" />
+    <p></p>
+  </dialog>
+
+  <script>
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const lightboxText = lightbox.querySelector('p');
+
+    document.querySelectorAll('.gallery-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        lightboxImage.src = card.querySelector('img').src;
+        lightboxImage.alt = card.querySelector('img').alt;
+        lightboxText.textContent = card.dataset.title;
+        lightbox.showModal();
+      });
+    });
+
+    document.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  </script>
+</body>
+</html>
