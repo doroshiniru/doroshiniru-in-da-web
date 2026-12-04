@@ -159,7 +159,7 @@ em {
 .hero::before {
   content: "★";
   position: absolute;
-  top: 16%;
+  top: 20%;
   right: 42%;
   color: var(--pink);
   font-size: 8rem;
@@ -174,7 +174,6 @@ em {
   color: rgba(236, 202, 255, 0.5);
   font: 700 1rem var(--display);
   letter-spacing: 0.2em;
-  transform: rotate(-90deg);
 }
 .hero-description {
   max-width: 620px;
