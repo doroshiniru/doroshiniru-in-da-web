@@ -361,12 +361,14 @@
         </div>
         <div class ="values-principle-grid">
           <div class = "values-content">
-            <h3 class ="mvv-heading">Values</h3>
-            <p class = "statement">text abt values</p>
+            <h3 class ="mvv-heading">Values and Principles</h3>
+            <p class = "statement">Integrity ★ Adaptability ★ Originality</p>
+            <p class="statement">In every situation and undertaking, I try my best to be <em>adaptable</em> while striving for <em>originality</em> in all of my tasks and working with <em>integrity</em> and being honest beyond close doors.</p>
           </div>
           <div class = "principles-content">
-            <h3 class = "mvv-heading">Principles</h3>
-            <p class = "statement">text abt principles</p>
+            <h3 class = "mvv-heading">Philosophy</h3>
+            <p class = "statement">"Make the best you can, while you can." - Markiplier</p>
+            <p class = "statement">There are times that you'll feel regret after a certain event or situation—a personal undertaking, an academic project or even in relationships—thinking how you could have done better. And for me, after multiple regrets, I've learned my lesson to not let the opportunity pass and give it my all while I still can, while there's still a chance. <em>Nothing I do will be perfect, but I can at least say "I did my best."</em></p>
           </div>
         </div>
         <div class = "mission-vision-grid">
@@ -498,6 +500,19 @@
               <p class="achievement-year">2026</p>
               <h3>With Honors Graduate</h3>
               <p>Graduating with 94% General Weighted Average (GWA)</p>
+            </div>
+          </article>
+          <article class="achievement-card">
+            <div class="achievement-image">
+              <img
+                src="cat.jpg"
+                alt="Dorothy Zerna and the MASIGLAKAS batch of 2023-2024."
+              />
+            </div>
+            <div class="achievement-info">
+              <p class="achievement-year">2023-2024</p>
+              <h3>Bravo Platoon Leader 1</h3>
+              <p>Ended my CAT (Citizen Advancement Training) as the Bravo Platoon Leader 1.</p>
             </div>
           </article>
         </div>
@@ -688,7 +703,7 @@
     </dialog>
     <div class="page-loader" aria-hidden="true">
   <div class="loader-content">
-    <p class="loader-label">LOADING GALLERY...</p>
+    <p class="loader-label">LOADING...</p>
 
     <!-- LOADING SCREEN -->
     <div class="loader-game">
@@ -726,32 +741,11 @@
         });
       });
 
-      const box = document.querySelector(".lightbox");
-      const boxImg = box.querySelector("img");
-      const boxText = box.querySelector("p");
-
       document.querySelectorAll(".gallery-item").forEach((item) => {
-        item.addEventListener("click", () => {
-          if (item.dataset.galleryLink) {
-            window.location.href = item.dataset.galleryLink;
-            return;
-          }
-
-          const image = item.querySelector("img");
-
-          boxImg.src = image.src;
-          boxImg.alt = image.alt;
-          boxText.textContent = item.dataset.title;
-
-          box.showModal();
-        });
-      });
-
-      document
-        .querySelector(".lightbox-close")
-        .addEventListener("click", () => {
-          box.close();
-        });
+  item.addEventListener("click", () => {
+    window.location.href = "gallery.html";
+  });
+});
 
       const gallery = document.querySelector(".gallery-grid");
       const galleryItems = Array.from(
