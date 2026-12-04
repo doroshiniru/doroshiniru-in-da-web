@@ -14,6 +14,15 @@
 * {
   box-sizing: border-box;
 }
+img,
+video {
+  max-width: 100%;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -86,6 +95,8 @@ body::after {
   display: flex;
   gap: 1.3rem;
   margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 .site-nav a {
   color: var(--red);
@@ -272,7 +283,7 @@ em {
 .contact-section,
 .strengths-weakness-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
   gap: 6rem;
 }
 .about-copy,
@@ -570,14 +581,15 @@ em {
 }
 .values-principle-grid, .mission-vision-grid{
 display: grid;
-grid-template-columns: 1fr 1fr;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 2rem;
 }
 .statement{
   text-align: center;
 }
 .achievement-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2rem;
 }
 .achievement-card {
@@ -758,6 +770,9 @@ grid-template-columns: 1fr 1fr;
 }
 .lightbox {
   width: min(90vw, 900px);
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  overflow: auto;
   padding: 1rem;
   border: 4px solid var(--lilac);
   color: var(--paper);
@@ -816,6 +831,9 @@ grid-template-columns: 1fr 1fr;
     transform: translateY(-10px);
     transition: 0.3s;
   }
+  .site-nav a {
+    white-space: nowrap;
+  }
   .site-nav.is-open {
     max-height: 500px;
     padding: 0.5rem 1rem;
@@ -866,12 +884,23 @@ grid-template-columns: 1fr 1fr;
     grid-template-columns: 1fr;
     gap: 3rem;
   }
+  .about-copy,
+  .strengths-weakness-copy,
+  .contact-section > div,
+  .contact-form {
+    min-width: 0;
+  }
   .tinted-section {
     padding-inline: 1rem;
   }
   .skill-inventory-grid,
   .self-development-grid {
     grid-template-columns: 1fr;
+  }
+  .values-principle-grid,
+  .mission-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
   .self-development-grid {
   gap: 1.5rem;
@@ -898,6 +927,14 @@ grid-template-columns: 1fr 1fr;
   }
   .gallery-item {
     flex-basis: 85%;
+  }
+  .gallery-carousel {
+    gap: 0.5rem;
+  }
+  .carousel-button {
+    flex-basis: 36px;
+    width: 36px;
+    height: 40px;
   }
   .site-footer {
     display: block;
@@ -1297,6 +1334,29 @@ grid-template-columns: 1fr 1fr;
     grid-column: span 2;
   }
 }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .site-header {
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .site-nav {
+    gap: 0.65rem 1rem;
+  }
+  .site-nav a {
+    font-size: 0.65rem;
+  }
+  .hero {
+    gap: 2.5rem;
+  }
+  .about-grid,
+  .contact-section,
+  .strengths-weakness-grid {
+    gap: 3rem;
+  }
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 500px) {
   .gallery-header {
     padding: 1.2rem 1rem;
@@ -1316,6 +1376,30 @@ grid-template-columns: 1fr 1fr;
   }
   .title-block h1 {
     font-size: 2.5rem;
+  }
+  .gallery-page .lightbox {
+    width: calc(100% - 1rem);
+    padding: 0.65rem;
+    box-shadow: 0 0 0 4px rgba(169, 0, 22, 0.65);
+  }
+  .gallery-page .lightbox-viewer {
+    min-height: 24vh;
+  }
+  .lightbox-arrow {
+    width: 2rem;
+    height: 2.8rem;
+    font-size: 1.8rem;
+  }
+  .lightbox-details {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .floating-icon-link {
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: 4rem;
+    height: 4rem;
   }
 }
 @keyframes floating-icon-spin {
